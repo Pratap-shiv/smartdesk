@@ -1,0 +1,42 @@
+package com.smartdesk.ticket.ticket;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+@Transactional(readOnly = true)
+public class TicketService {
+
+    private final TicketRepository repository;
+
+    public TicketService(TicketRepository repository) {
+        this.repository = repository;
+    }
+
+    @Transactional
+    public TicketResponse create(CreateTicketRequest request) {
+        Ticket ticket = new Ticket(request.title(), request.description(), request.priority());
+        return TicketResponse.from(repository.saveAndFlush(ticket));
+    }
+
+    public TicketResponse get(Long id) {
+        return TicketResponse.from(find(id));
+    }
+
+    public List<TicketResponse> list() {
+        return repository.findAll().stream().map(TicketResponse::from).toList();
+    }
+
+    @Transactional
+    public TicketResponse updateStatus(Long id, TicketStatus status) {
+        Ticket ticket = find(id);
+        ticket.changeStatus(status);
+        return TicketResponse.from(repository.saveAndFlush(ticket));
+    }
+
+    private Ticket find(Long id) {
+        return repository.findById(id).orElseThrow(() -> new TicketNotFoundException(id));
+    }
+}
