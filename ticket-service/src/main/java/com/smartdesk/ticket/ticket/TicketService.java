@@ -1,5 +1,6 @@
 package com.smartdesk.ticket.ticket;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,7 +27,7 @@ public class TicketService {
     }
 
     public List<TicketResponse> list() {
-        return repository.findAll().stream().map(TicketResponse::from).toList();
+        return repository.findAll(Sort.by("id")).stream().map(TicketResponse::from).toList();
     }
 
     @Transactional
