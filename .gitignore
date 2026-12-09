@@ -1,0 +1,29 @@
+# Build output
+target/
+*.class
+*.jar
+
+# Maven wrapper download (the wrapper script itself IS committed)
+.mvn/wrapper/maven-wrapper.jar
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Secrets: never commit real env values (.env.example IS committed)
+.env
