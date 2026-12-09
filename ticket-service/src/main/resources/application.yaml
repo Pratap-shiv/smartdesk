@@ -1,3 +1,14 @@
 spring:
   application:
     name: ticket-service
+  # DB connection comes only from env: SPRING_DATASOURCE_URL / _USERNAME / _PASSWORD
+  jpa:
+    hibernate:
+      ddl-auto: validate   # Flyway owns the schema; Hibernate only checks it
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
