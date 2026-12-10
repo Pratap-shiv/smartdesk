@@ -6,17 +6,26 @@ target/
 # Maven wrapper download (the wrapper script itself IS committed)
 .mvn/wrapper/maven-wrapper.jar
 
-# Eclipse
+# Eclipse / STS
 .classpath
 .project
 .settings/
+.factorypath
+.apt_generated
+.springBeans
+.sts4-cache
 
 # IntelliJ
 .idea/
 *.iml
+*.iws
+*.ipr
 
 # VS Code
 .vscode/
+
+# Spring Initializr leftover
+HELP.md
 
 # OS files
 .DS_Store
@@ -27,3 +36,8 @@ Thumbs.db
 
 # Secrets: never commit real env values (.env.example IS committed)
 .env
+
+# Personal learning notes (kept local, never pushed)
+SmartDesk_Guide.md
+
+SmartDesk_Milestones.md
