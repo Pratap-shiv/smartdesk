@@ -1,17 +1,18 @@
 package com.smartdesk.ticket.service;
 
+import java.util.List;
+
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.smartdesk.ticket.dto.CreateTicketRequest;
 import com.smartdesk.ticket.dto.TicketResponse;
 import com.smartdesk.ticket.entity.Ticket;
 import com.smartdesk.ticket.entity.TicketStatus;
 import com.smartdesk.ticket.exception.TicketNotFoundException;
 import com.smartdesk.ticket.repository.TicketRepository;
-
-import org.springframework.data.domain.Sort;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Service
 @Transactional(readOnly = true)
@@ -28,7 +29,8 @@ public class TicketService {
         Ticket ticket = new Ticket(request.title(), request.description(), request.priority());
         return TicketResponse.from(repository.saveAndFlush(ticket));
     }
-
+    
+    @Cacheable(value="tickets", key ="#id")
     public TicketResponse get(Long id) {
         return TicketResponse.from(find(id));
     }
