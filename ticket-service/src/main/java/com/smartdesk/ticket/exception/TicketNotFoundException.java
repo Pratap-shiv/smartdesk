@@ -1,4 +1,4 @@
-package com.smartdesk.ticket.ticket;
+package com.smartdesk.ticket.exception;
 
 public class TicketNotFoundException extends RuntimeException {
 

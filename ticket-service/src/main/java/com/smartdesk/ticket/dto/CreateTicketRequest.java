@@ -1,4 +1,6 @@
-package com.smartdesk.ticket.ticket;
+package com.smartdesk.ticket.dto;
+
+import com.smartdesk.ticket.entity.TicketPriority;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

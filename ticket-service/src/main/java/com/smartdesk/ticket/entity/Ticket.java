@@ -1,4 +1,4 @@
-package com.smartdesk.ticket.ticket;
+package com.smartdesk.ticket.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

@@ -1,6 +1,5 @@
-package com.smartdesk.ticket.common;
+package com.smartdesk.ticket.exception;
 
-import com.smartdesk.ticket.ticket.TicketNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;

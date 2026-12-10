@@ -1,4 +1,4 @@
-package com.smartdesk.ticket.ticket;
+package com.smartdesk.ticket.entity;
 
 public enum TicketPriority {
     LOW,

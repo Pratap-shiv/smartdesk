@@ -1,4 +1,11 @@
-package com.smartdesk.ticket.ticket;
+package com.smartdesk.ticket.service;
+
+import com.smartdesk.ticket.dto.CreateTicketRequest;
+import com.smartdesk.ticket.dto.TicketResponse;
+import com.smartdesk.ticket.entity.Ticket;
+import com.smartdesk.ticket.entity.TicketStatus;
+import com.smartdesk.ticket.exception.TicketNotFoundException;
+import com.smartdesk.ticket.repository.TicketRepository;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;

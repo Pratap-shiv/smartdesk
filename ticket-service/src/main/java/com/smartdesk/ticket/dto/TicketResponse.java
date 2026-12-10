@@ -1,4 +1,8 @@
-package com.smartdesk.ticket.ticket;
+package com.smartdesk.ticket.dto;
+
+import com.smartdesk.ticket.entity.Ticket;
+import com.smartdesk.ticket.entity.TicketPriority;
+import com.smartdesk.ticket.entity.TicketStatus;
 
 import java.time.Instant;
 
@@ -11,7 +15,7 @@ public record TicketResponse(
         Instant createdAt,
         Instant updatedAt) {
 
-    static TicketResponse from(Ticket t) {
+    public static TicketResponse from(Ticket t) {
         return new TicketResponse(t.getId(), t.getTitle(), t.getDescription(),
                 t.getStatus(), t.getPriority(), t.getCreatedAt(), t.getUpdatedAt());
     }

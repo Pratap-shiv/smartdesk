@@ -1,4 +1,9 @@
-package com.smartdesk.ticket.ticket;
+package com.smartdesk.ticket.controller;
+
+import com.smartdesk.ticket.dto.CreateTicketRequest;
+import com.smartdesk.ticket.dto.TicketResponse;
+import com.smartdesk.ticket.dto.UpdateStatusRequest;
+import com.smartdesk.ticket.service.TicketService;
 
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
