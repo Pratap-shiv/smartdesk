@@ -22,10 +22,10 @@ import tools.jackson.databind.ObjectMapper;
 @Component
 public class RateLimitInterceptor implements HandlerInterceptor {
 
-	public static final Logger log = LoggerFactory.getLogger(RateLimitInterceptor.class);
-	public static final int MAX_REQUEST = 5;
-	public static final Duration WINDOW = Duration.ofSeconds(60);
-	private static final String RATE_LIMIT_SCRIPT = """
+	private static final Logger log = LoggerFactory.getLogger(RateLimitInterceptor.class);
+	private static final int MAX_REQUEST = 5;
+	private static final Duration WINDOW = Duration.ofSeconds(60);
+	private static final DefaultRedisScript<Long> RATE_LIMIT_SCRIPT = new DefaultRedisScript<>("""
 			local current = redis.call('INCR', KEYS[1])
 
 			if current == 1 or redis.call('TTL', KEYS[1]) == -1 then
@@ -33,7 +33,7 @@ public class RateLimitInterceptor implements HandlerInterceptor {
 			end
 
 			return current
-			""";
+			""", Long.class);
 
 	private final StringRedisTemplate redisTemplate;
 	private final ObjectMapper objectMapper;
@@ -52,24 +52,14 @@ public class RateLimitInterceptor implements HandlerInterceptor {
 		}
 
 		String clientIp = request.getRemoteAddr();
-
 		String key = "rate_limit:create_ticket:" + clientIp;
 
 		try {
-			if (WINDOW.toSeconds() <= 0) {
-				throw new IllegalArgumentException("Rate limit window must be positive");
-			}
-
-			DefaultRedisScript<Long> script = new DefaultRedisScript<>();
-			script.setScriptText(RATE_LIMIT_SCRIPT);
-			script.setResultType(Long.class);
-
-			Long count = redisTemplate.execute(script, Collections.singletonList(key),String.valueOf(WINDOW.toSeconds()));
+			Long count = redisTemplate.execute(RATE_LIMIT_SCRIPT, Collections.singletonList(key),
+					String.valueOf(WINDOW.toSeconds()));
 
 			if (count != null && count > MAX_REQUEST) {
-
 				Long ttl = redisTemplate.getExpire(key);
-
 				long retryAfter = (ttl != null && ttl > 0) ? ttl : WINDOW.toSeconds();
 
 				response.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
@@ -93,5 +83,4 @@ public class RateLimitInterceptor implements HandlerInterceptor {
 
 		return true;
 	}
-
 }
