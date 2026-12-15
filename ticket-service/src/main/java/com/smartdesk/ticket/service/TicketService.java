@@ -2,6 +2,7 @@ package com.smartdesk.ticket.service;
 
 import java.util.List;
 
+import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -40,6 +41,7 @@ public class TicketService {
     }
 
     @Transactional
+    @CachePut(value = "tickets", key ="#id")
     public TicketResponse updateStatus(Long id, TicketStatus status) {
         Ticket ticket = find(id);
         ticket.changeStatus(status);
