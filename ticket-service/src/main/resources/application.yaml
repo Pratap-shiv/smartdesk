@@ -16,10 +16,14 @@ spring:
       connect-timeout: 1s
 
 management:
+  endpoint:
+    health:
+      show-details: always
+      group:
+        app:
+          include: db, ping
+          show-details: always
   endpoints:
     web:
       exposure:
         include: health,info
-  endpoint:
-    health:
-      show-details: always
