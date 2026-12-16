@@ -9,6 +9,7 @@ services:
       - "${DB_PORT:-5433}:5432"   # only for local tools like DBeaver; remove in production
     volumes:
       - pgdata:/var/lib/postgresql/data
+    networks: [back]
     restart: unless-stopped
     logging:
       driver: json-file
@@ -24,6 +25,7 @@ services:
     image: redis:7
     volumes:
       - redis-data:/data
+    networks: [back]
     restart: unless-stopped
     logging:
       driver: json-file
@@ -41,7 +43,7 @@ services:
     pull_policy: build
     ports:
       - "${APP_PORT:-8080}:8080"
-    mem_limit: 512m
+    
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${DB_NAME}
       SPRING_DATASOURCE_USERNAME: ${DB_USER}
@@ -53,7 +55,9 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+    networks: [front, back]
     restart: unless-stopped
+    mem_limit: 512m
     logging:
       driver: json-file
       options:
@@ -68,3 +72,6 @@ services:
 volumes:
   pgdata:
   redis-data:
+networks:
+  front:
+  back:
