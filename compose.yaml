@@ -38,6 +38,21 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+  redis-limit:
+    image: redis:7
+    command: ["redis-server", "--maxmemory", "100mb", "--maxmemory-policy", "noeviction"]
+    networks: [back]
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
   ticket-service:
     build: ./ticket-service
     image: smartdesk/ticket-service:latest
@@ -55,6 +70,8 @@ services:
       db:
         condition: service_healthy
       redis:
+        condition: service_healthy
+      redis-limit:
         condition: service_healthy
     networks: [front, back]
     restart: unless-stopped
