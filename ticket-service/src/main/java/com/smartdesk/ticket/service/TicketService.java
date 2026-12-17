@@ -31,9 +31,9 @@ public class TicketService {
         return TicketResponse.from(repository.saveAndFlush(ticket));
     }
     
-    @Cacheable(value="tickets", key ="#id")
+    @Cacheable(value="tickets", key ="#id", sync = true)
     public TicketResponse get(Long id) {
-        return TicketResponse.from(find(id));
+    	return repository.findById(id).map(TicketResponse::from).orElse(null);
     }
 
     public List<TicketResponse> list() {

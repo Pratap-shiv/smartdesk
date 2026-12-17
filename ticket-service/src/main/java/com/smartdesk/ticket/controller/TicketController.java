@@ -1,11 +1,8 @@
 package com.smartdesk.ticket.controller;
 
-import com.smartdesk.ticket.dto.CreateTicketRequest;
-import com.smartdesk.ticket.dto.TicketResponse;
-import com.smartdesk.ticket.dto.UpdateStatusRequest;
-import com.smartdesk.ticket.service.TicketService;
+import java.net.URI;
+import java.util.List;
 
-import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -15,8 +12,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.net.URI;
-import java.util.List;
+import com.smartdesk.ticket.dto.CreateTicketRequest;
+import com.smartdesk.ticket.dto.TicketResponse;
+import com.smartdesk.ticket.dto.UpdateStatusRequest;
+import com.smartdesk.ticket.exception.TicketNotFoundException;
+import com.smartdesk.ticket.service.TicketService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/tickets")
@@ -36,7 +38,11 @@ public class TicketController {
 
     @GetMapping("/{id}")
     public TicketResponse get(@PathVariable Long id) {
-        return service.get(id);
+    	TicketResponse ticket = service.get(id);
+        if (ticket == null) {
+            throw new TicketNotFoundException(id);
+        }
+        return ticket;
     }
 
     @GetMapping
